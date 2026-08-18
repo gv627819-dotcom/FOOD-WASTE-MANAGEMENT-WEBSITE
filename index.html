@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FoodSave - Food Waste Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+<!-- =================================================
+     LOGIN PAGE
+================================================= -->
+
+<div id="loginPage" class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            🍱
+        </div>
+
+        <h1>Welcome Back</h1>
+
+        <p class="login-subtitle">
+            Food Waste Management System
+        </p>
+
+
+        <form id="loginForm">
+
+            <!-- USERNAME -->
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                <div class="input-box">
+
+                    <span>👤</span>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter username"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <span>🔒</span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- REMEMBER -->
+
+            <div class="login-options">
+
+                <label class="remember">
+
+                    <input
+                        type="checkbox"
+                        id="rememberMe"
+                    >
+
+                    Remember me
+
+                </label>
+
+                <span>
+                    Forgot Password?
+                </span>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-button"
+            >
+                Login
+            </button>
+
+
+            <p
+                id="loginMessage"
+                class="login-message"
+            ></p>
+
+
+        </form>
+
+
+        <div class="demo-login">
+
+            Demo Login:
+            <b>admin</b> /
+            <b>1234</b>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================================
+     MAIN APPLICATION
+================================================= -->
+
+<div id="appPage" class="app hidden">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================= -->
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🍱
+            </div>
+
+            <div>
+
+                <h2>FoodSave</h2>
+
+                <small>
+                    Food Management
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADMIN -->
+
+        <div class="profile">
+
+            <div class="profile-circle">
+                A
+            </div>
+
+            <div>
+
+                <strong>Admin</strong>
+
+                <small>
+                    Administrator
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <nav class="menu-list">
+
+            <button
+                class="menu active"
+                data-section="dashboard"
+            >
+                <span>🏠</span>
+                Dashboard
+            </button>
+
+
+            <button
+                class="menu"
+                data-section="donations"
+            >
+                <span>🍱</span>
+                Food Donations
+            </button>
+
+
+            <button
+                class="menu"
+                data-section="ngos"
+            >
+                <span>🤝</span>
+                NGO Management
+            </button>
+
+
+            <button
+                class="menu"
+                data-section="distribution"
+            >
+                <span>🚚</span>
+                Distribution
+            </button>
+
+
+            <button
+                class="menu"
+                data-section="reports"
+            >
+                <span>📊</span>
+                Reports
+            </button>
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+
+        <button
+            id="logoutBtn"
+            class="logout-button"
+        >
+
+            🚪 Logout
+
+        </button>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN AREA
+    ================================================= -->
+
+    <div class="main-area">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h2 id="pageTitle">
+                    Dashboard
+                </h2>
+
+                <p id="pageSubtitle">
+                    Welcome to FoodSave Management System
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <div class="date">
+                    📅 <span id="todayDate"></span>
+                </div>
+
+                <div class="header-user">
+                    👤 Admin
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- CONTENT -->
+
+        <main class="content">
+
+
+            <!-- =================================================
+                 DASHBOARD
+            ================================================= -->
+
+            <section
+                id="dashboard"
+                class="section active"
+            >
+
+
+                <div class="welcome-card">
+
+                    <div>
+
+                        <h1>
+                            Good Morning, Admin 👋
+                        </h1>
+
+                        <p>
+                            Let's help reduce food waste
+                            and support people in need.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-icon">
+                        ♻️
+                    </div>
+
+                </div>
+
+
+
+                <!-- STAT CARDS -->
+
+                <div class="stats">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            🍱
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Total Donations
+                            </span>
+
+                            <h2 id="totalDonations">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            ⚖️
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Food Donated
+                            </span>
+
+                            <h2>
+                                <span id="totalFood">
+                                    0
+                                </span>
+                                kg
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+                            🤝
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Registered NGOs
+                            </span>
+
+                            <h2 id="totalNGOs">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            🚚
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Food Distributed
+                            </span>
+
+                            <h2>
+                                <span id="totalDistributed">
+                                    0
+                                </span>
+                                kg
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- DASHBOARD BOXES -->
+
+                <div class="dashboard-grid">
+
+
+                    <!-- CHART -->
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h3>
+                                    Food Overview
+                                </h3>
+
+                                <p>
+                                    Current food management
+                                    summary
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-row">
+
+                            <div class="chart-info">
+
+                                <span>
+                                    🍱 Donated Food
+                                </span>
+
+                                <b id="chartDonated">
+                                    0 kg
+                                </b>
+
+                            </div>
+
+                            <div class="progress">
+                                <div
+                                    id="progressDonated"
+                                    class="progress-fill purple-fill"
+                                ></div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-row">
+
+                            <div class="chart-info">
+
+                                <span>
+                                    🚚 Distributed Food
+                                </span>
+
+                                <b id="chartDistributed">
+                                    0 kg
+                                </b>
+
+                            </div>
+
+                            <div class="progress">
+                                <div
+                                    id="progressDistributed"
+                                    class="progress-fill blue-fill"
+                                ></div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-row">
+
+                            <div class="chart-info">
+
+                                <span>
+                                    📦 Remaining Food
+                                </span>
+
+                                <b id="chartRemaining">
+                                    0 kg
+                                </b>
+
+                            </div>
+
+                            <div class="progress">
+                                <div
+                                    id="progressRemaining"
+                                    class="progress-fill orange-fill"
+                                ></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h3>
+                                    Quick Actions
+                                </h3>
+
+                                <p>
+                                    Frequently used options
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="quick-actions">
+
+                            <button
+                                class="quick-button"
+                                data-go="donations"
+                            >
+
+                                <span>🍱</span>
+
+                                Add Donation
+
+                            </button>
+
+
+                            <button
+                                class="quick-button"
+                                data-go="ngos"
+                            >
+
+                                <span>🤝</span>
+
+                                Add NGO
+
+                            </button>
+
+
+                            <button
+                                class="quick-button"
+                                data-go="distribution"
+                            >
+
+                                <span>🚚</span>
+
+                                Distribution
+
+                            </button>
+
+
+                            <button
+                                class="quick-button"
+                                data-go="reports"
+                            >
+
+                                <span>📊</span>
+
+                                View Reports
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="notification"
+                    class="notification"
+                ></div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 DONATIONS
+            ================================================= -->
+
+            <section
+                id="donations"
+                class="section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Food Donations
+                        </h1>
+
+                        <p>
+                            Add and manage food donations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                    id="donationForm"
+                    class="form-card"
+                >
+
+                    <h3>
+                        Add New Donation
+                    </h3>
+
+
+                    <div class="form-grid">
+
+
+                        <div>
+
+                            <label>
+                                Donor Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="donorName"
+                                placeholder="Enter donor name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Food Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="foodName"
+                                placeholder="Example: Rice"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Food Type
+                            </label>
+
+                            <select
+                                id="foodType"
+                                required
+                            >
+
+                                <option value="">
+                                    Select type
+                                </option>
+
+                                <option>
+                                    Cooked Food
+                                </option>
+
+                                <option>
+                                    Grocery
+                                </option>
+
+                                <option>
+                                    Fruits
+                                </option>
+
+                                <option>
+                                    Vegetables
+                                </option>
+
+                                <option>
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Quantity (kg)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantity"
+                                min="1"
+                                placeholder="Example: 10"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="location"
+                                placeholder="Enter location"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Donation Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="donationDate"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        + Add Donation
+                    </button>
+
+                </form>
+
+
+
+                <!-- TABLE -->
+
+                <div class="panel">
+
+                    <div class="table-heading">
+
+                        <div>
+
+                            <h3>
+                                Donation Records
+                            </h3>
+
+                            <small id="donationCountText">
+                                0 records
+                            </small>
+
+                        </div>
+
+
+                        <input
+                            type="text"
+                            id="searchDonation"
+                            class="search"
+                            placeholder="🔎 Search donation"
+                        >
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Donor</th>
+
+                                    <th>Food</th>
+
+                                    <th>Type</th>
+
+                                    <th>Quantity</th>
+
+                                    <th>Location</th>
+
+                                    <th>Date</th>
+
+                                    <th>Status</th>
+
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="donationTable"
+                            ></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 NGO
+            ================================================= -->
+
+            <section
+                id="ngos"
+                class="section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            NGO Management
+                        </h1>
+
+                        <p>
+                            Manage food receiving NGOs.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                    id="ngoForm"
+                    class="form-card"
+                >
+
+                    <h3>
+                        Register New NGO
+                    </h3>
+
+
+                    <div class="form-grid">
+
+
+                        <div>
+
+                            <label>
+                                NGO Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="ngoName"
+                                placeholder="Enter NGO name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Contact Person
+                            </label>
+
+                            <input
+                                type="text"
+                                id="contactPerson"
+                                placeholder="Contact person"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="ngoPhone"
+                                placeholder="Phone number"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="ngoLocation"
+                                placeholder="Enter location"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Food Requirement
+                            </label>
+
+                            <input
+                                type="text"
+                                id="foodRequirement"
+                                placeholder="Example: Rice, Fruits"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        + Add NGO
+                    </button>
+
+                </form>
+
+
+
+                <div class="panel">
+
+                    <div class="table-heading">
+
+                        <div>
+
+                            <h3>
+                                NGO Records
+                            </h3>
+
+                            <small>
+                                Registered NGO list
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>NGO Name</th>
+
+                                    <th>Contact</th>
+
+                                    <th>Phone</th>
+
+                                    <th>Location</th>
+
+                                    <th>Requirement</th>
+
+                                    <th>Status</th>
+
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="ngoTable"
+                            ></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 DISTRIBUTION
+            ================================================= -->
+
+            <section
+                id="distribution"
+                class="section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Food Distribution
+                        </h1>
+
+                        <p>
+                            Distribute available food to NGOs.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                    id="distributionForm"
+                    class="form-card"
+                >
+
+                    <h3>
+                        Record Food Distribution
+                    </h3>
+
+
+                    <div class="form-grid">
+
+
+                        <div>
+
+                            <label>
+                                Food Donation
+                            </label>
+
+                            <select
+                                id="distributionDonation"
+                                required
+                            >
+
+                                <option value="">
+                                    Select donation
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                NGO
+                            </label>
+
+                            <select
+                                id="distributionNGO"
+                                required
+                            >
+
+                                <option value="">
+                                    Select approved NGO
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Quantity (kg)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="distributionQty"
+                                min="1"
+                                placeholder="Enter quantity"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Distribution Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="distributionDate"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        🚚 Record Distribution
+                    </button>
+
+                </form>
+
+
+
+                <div class="panel">
+
+                    <div class="table-heading">
+
+                        <div>
+
+                            <h3>
+                                Distribution History
+                            </h3>
+
+                            <small>
+                                Previous distribution records
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Food</th>
+
+                                    <th>NGO</th>
+
+                                    <th>Quantity</th>
+
+                                    <th>Date</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="distributionTable"
+                            ></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 REPORTS
+            ================================================= -->
+
+            <section
+                id="reports"
+                class="section"
+            >
+
+                <div class="section-heading report-heading">
+
+                    <div>
+
+                        <h1>
+                            Reports
+                        </h1>
+
+                        <p>
+                            View food management summary.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="printBtn"
+                        class="primary-button"
+                    >
+                        🖨 Print Report
+                    </button>
+
+                </div>
+
+
+                <div class="report-cards">
+
+
+                    <div class="report-card">
+
+                        <span>
+                            🍱 Food Donated
+                        </span>
+
+                        <h2>
+                            <span id="reportDonated">
+                                0
+                            </span>
+                            kg
+                        </h2>
+
+                    </div>
+
+
+                    <div class="report-card">
+
+                        <span>
+                            🚚 Food Distributed
+                        </span>
+
+                        <h2>
+                            <span id="reportDistributed">
+                                0
+                            </span>
+                            kg
+                        </h2>
+
+                    </div>
+
+
+                    <div class="report-card">
+
+                        <span>
+                            📦 Remaining Food
+                        </span>
+
+                        <h2>
+                            <span id="reportRemaining">
+                                0
+                            </span>
+                            kg
+                        </h2>
+
+                    </div>
+
+
+                    <div class="report-card">
+
+                        <span>
+                            🤝 Total NGOs
+                        </span>
+
+                        <h2 id="reportNGOCount">
+                            0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="panel">
+
+                    <h3>
+                        Project Summary
+                    </h3>
+
+
+                    <div class="summary-line">
+
+                        <span>
+                            Total Donation Records
+                        </span>
+
+                        <b id="reportDonationCount">
+                            0
+                        </b>
+
+                    </div>
+
+
+                    <div class="summary-line">
+
+                        <span>
+                            Total Distribution Records
+                        </span>
+
+                        <b id="reportDistributionCount">
+                            0
+                        </b>
+
+                    </div>
+
+
+                    <div class="summary-line">
+
+                        <span>
+                            Food Still Available
+                        </span>
+
+                        <b>
+                            <span id="reportRemaining2">
+                                0
+                            </span>
+                            kg
+                        </b>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+
+        <footer>
+
+            FoodSave © 2026 |
+            Food Waste Management System |
+            NIELIT O Level Project
+
+        </footer>
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================================
+     SUCCESS TOAST
+================================================= -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
